@@ -25,7 +25,7 @@ app.post('/calculate-bmi', (req, res) => {
     const weight = Number(req.body.weight);
     const height = Number(req.body.height);
 
-    if (!Number.isFinite(weight) || !Number.isFinite(height) || weight < 0 || height < 0) {
+    if (!Number.isFinite(weight) || !Number.isFinite(height) || weight <= 0 || height <= 0) {
         return res.status(400).send(
             renderPage('<div class="result error">Please enter valid positive numbers for weight and height.</div>')
         );
